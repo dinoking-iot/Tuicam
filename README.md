@@ -50,5 +50,9 @@ Kiểm soát ống kính trực quan: Pinch-to-zoom mượt mà kết hợp than
 • Built-in Smart Gallery & Bilingual UI: Auto-refreshing media grid via ContentObserver, OOM-safe horizontal swipe pager, system viewer integration, and instant switching between English and Vietnamese.
 Thư viện thông minh & Đa ngôn ngữ: Tự động cập nhật ảnh/video mới nhất theo thời gian thực, trình xem vuốt ngang chống tràn bộ nhớ và chuyển đổi tức thì giữa Tiếng Anh và Tiếng Việt.
 
+download
+
+https://github.com/dinoking-iot/Tuicam/releases/tag/Tuicam1.5.2
+
 If you find this project useful, please give it a Star ⭐ to support future updates!
 Nếu thấy dự án hữu ích, đừng quên nhấn Star ⭐ để ủng hộ tác giả tiếp tục phát triển thêm nhiều tính năng mới!
