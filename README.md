@@ -1,4 +1,4 @@
-📸 Tuicam — Android Camera App Powered by Rust & Custom AI / Tuicam — Ứng dụng Camera Android với Lõi Xử Lý Ảnh Rust & AI Tùy Chỉnh
+# 📸 Tuicam — Android Camera App Powered by Rust & Custom AI / Tuicam — Ứng dụng Camera Android với Lõi Xử Lý Ảnh Rust & AI Tùy Chỉnh
 
 Tuicam is an open-source Android camera application that combines a sleek Kotlin / Jetpack Compose UI with native image-processing power written in Rust (libtuicam_core.so) and a custom AI Engine (ONNX Runtime)./ Tuicam là ứng dụng camera mã nguồn mở dành cho Android, kết hợp giao diện Kotlin / Jetpack Compose mượt mà với sức mạnh xử lý hình ảnh cấp độ native từ Rust (libtuicam_core.so) và engine AI (ONNX Runtime).
 
