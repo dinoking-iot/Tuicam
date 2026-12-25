@@ -49,3 +49,7 @@ Tuicam là ứng dụng camera Android mã nguồn mở được thiết kế ch
 • Community / Cộng đồng: facebook.com
 ⭐ If you find Tuicam useful, give this repository a star to support open-source mobile photography! / Nếu bạn thấy Tuicam hữu ích, hãy tặng dự án một ngôi sao (Star) để ủng hộ nhiếp ảnh di động mã nguồn mở nhé!
 
+download
+
+https://github.com/dinoking-iot/Tuicam/releases/tag/Tuicam1.8.0
+
