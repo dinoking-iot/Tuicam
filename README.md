@@ -56,4 +56,4 @@ https://github.com/dinoking-iot/Tuicam/releases/tag/Tuicam1.8.0
 ![Mô tả ảnh](tuicam1.png)
 ![Mô tả ảnh](tuicam2.png)
 ![Mô tả ảnh](tuicam3.png)
-![Mô tả ảnh](tiicam4.png)
+![Mô tả ảnh](tuicam4.png)
