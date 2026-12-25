@@ -1,58 +1,51 @@
-# 📸 Tuicam — Android Camera App Powered by Rust & Custom AI / Tuicam — Ứng dụng Camera Android với Lõi Xử Lý Ảnh Rust & AI Tùy Chỉnh
+# 📸 Tuicam — Next-Gen Rust & AI Android Camera / Tuicam — Ứng dụng Camera Android thế hệ mới kết hợp lõi Rust & AI
 
-Tuicam is an open-source Android camera application that combines a sleek Kotlin / Jetpack Compose UI with native image-processing power written in Rust (libtuicam_core.so) and a custom AI Engine (ONNX Runtime)./ Tuicam là ứng dụng camera mã nguồn mở dành cho Android, kết hợp giao diện Kotlin / Jetpack Compose mượt mà với sức mạnh xử lý hình ảnh cấp độ native từ Rust (libtuicam_core.so) và engine AI (ONNX Runtime).
+Tuicam is an open-source Android camera application built for uncompromising photo and video quality. Combining a blazing-fast Rust native core, a modern Kotlin & Jetpack Compose UI, and customizable ONNX AI enhancement, Tuicam delivers pro-grade computational photography right in your pocket.
+Tuicam là ứng dụng camera Android mã nguồn mở được thiết kế chuyên biệt cho chất lượng hình ảnh và video vượt trội. Kết hợp lõi xử lý native viết bằng Rust siêu tốc, giao diện Kotlin & Jetpack Compose hiện đại cùng công nghệ AI (ONNX) tùy biến, Tuicam mang sức mạnh nhiếp ảnh điện toán chuyên nghiệp đến ngay trên thiết bị của bạn.
 
-If you are looking for a camera app focused on raw image quality, high processing speed without Dalvik/ART bottlenecks, and deep customization from algorithms to watermarks, Tuicam is built for you.
-Nếu bạn đang tìm kiếm một ứng dụng camera tối ưu chất lượng ảnh gốc, tốc độ xử lý cao không bị giới hạn bởi máy ảo Java và hỗ trợ tùy biến sâu từ thuật toán đến watermark, Tuicam sinh ra để dành cho bạn.
+✨ Key Features / Tính năng nổi bật
 
-✨ Key Highlights / Điểm Nổi Bật Đáng Chú Ý
+🦀 Blazing-Fast Rust Image Pipeline / Lõi xử lý ảnh Rust siêu tốc
 
+• All heavy image processing runs natively via libtuicam_core.so, bypassing Dalvik/ART bottlenecks with full support for arm64-v8a, armeabi-v7a, and x86_64.
+• Toàn bộ tác vụ xử lý nặng chạy trực tiếp trên mã máy qua thư viện libtuicam_core.so, loại bỏ giới hạn của máy ảo Dalvik/ART, hỗ trợ đa kiến trúc arm64-v8a, armeabi-v7a và x86_64.
 
-🦀 Rust Native Core Power / Sức Mạnh Lõi Rust Native (tuicam-core)
+• Real-time frame quality analysis (sharpness, noise, exposure, blur, glare) paired with classical algorithms: Denoise, Unsharp Mask, Local HDR, Red-Eye removal, De-glare, Motion Deblur, and Smart JPEG compression.
+• Phân tích chất lượng khung hình theo thời gian thực (độ nét, nhiễu, phơi sáng, độ mờ, lóa) kết hợp bộ lọc xử lý toàn diện: Khử nhiễu, Làm nét, HDR cục bộ, Khử mắt đỏ, Khử lóa, Khử mờ chuyển động và nén JPEG thông minh.
 
-Instead of relying on traditional Java/Kotlin image pipelines, all heavy computational algorithms run directly at the native layer via JNI (com.tuicam.app.NativeLib), supporting 3 major ABIs: arm64-v8a, armeabi-v7a, and x86_64. / Thay vì xử lý ảnh trên tầng Java/Kotlin truyền thống, toàn bộ pipeline thuật toán nặng đều chạy trực tiếp dưới tầng native qua giao tiếp JNI (com.tuicam.app.NativeLib), hỗ trợ đầy đủ 3 kiến trúc phổ biến: arm64-v8a, armeabi-v7a và x86_64.
+🧠 Custom ONNX AI & Smart Beauty / AI ONNX tùy biến & Làm đẹp thông minh
+• Drop your own .onnx neural network model into models/ and compile with --features ai for super-resolution and AI image enhancement (with automatic fallback to the classical pipeline).
+• Dễ dàng tích hợp mô hình mạng nơ-ron .onnx cá nhân vào thư mục models/ và biên dịch với cờ --features ai để nâng cấp độ phân giải và tăng cường ảnh bằng AI (tự động dự phòng về bộ lọc cổ điển nếu chưa tải model).
 
-• Real-time Quality Analysis (nativeAnalyzeFrame): Instantly measures sharpness (Laplacian variance), noise levels, exposure, blur, glare, and red-eyes directly from CameraX preview frames./ Phân tích chất lượng thời gian thực: Đo lường tức thì độ sắc nét (Laplacian variance), mức nhiễu, độ phơi sáng, điểm mờ, điểm lóa và mắt đỏ ngay trên luồng preview của CameraX.
+• Bundled ML Kit Face Detection with 4-level Rust-powered Beauty mode (Off, Light, Balanced, Max) that smooths skin naturally while preserving sharp edges.
+• Tích hợp sẵn ML Kit nhận diện khuôn mặt cùng chế độ làm đẹp 4 mức xử lý bằng Rust (Tắt, Nhẹ, Cân bằng, Tối đa), giúp làm mịn da tự nhiên mà vẫn giữ trọn chi tiết cạnh.
 
-• Multi-stage Post-processing Pipeline (nativeProcessCapture): Features spatial denoising (Bilateral / Non-local means), Unsharp Mask sharpening, local HDR tone-mapping, red-eye removal, highlight glare recovery, and motion deblurring (Wiener / Richardson-Lucy)./ Pipeline hậu kỳ đa tầng: Tích hợp khử nhiễu không gian, làm nét Unsharp Mask, mở rộng dải động cục bộ (HDR tone-mapping), khử mắt đỏ, phục hồi vùng cháy sáng và khử mờ chuyển động.
+🎬 Real-Time OpenGL Video Watermark / Ghi hình & Đóng dấu Video thời gian thực
 
-• 4 Flexible Optimization Levels: Switch effortlessly between Off, Light, Balanced, and Max, or override individual modules on the fly./ 4 mức tối ưu linh hoạt: Chuyển đổi nhanh giữa Off, Light, Balanced và Max hoặc tùy chỉnh bật/tắt từng thuật toán riêng lẻ.
+• Record crisp videos from SD 480p up to UHD 2160p with seamless switching between CameraX Recorder and a custom Camera2 + OpenGL ES + MediaCodec real-time pipeline.
+• Quay video sắc nét từ SD 480p đến UHD 2160p, tự động chuyển đổi linh hoạt giữa CameraX Recorder và hệ thống Camera2 + OpenGL ES + MediaCodec thời gian thực.
 
-🤖 Custom AI Engine (ONNX) & Smart Beauty / AI Tùy Chỉnh & Làm Đẹp Thông Minh
+• Burn multi-line watermarks directly into video frames during recording with live transparent preview, synchronized AAC audio, and multi-tier fallback protection.
+• Đóng dấu watermark nhiều dòng trực tiếp lên khung hình ngay khi đang quay với lớp xem trước trong suốt, âm thanh AAC đồng bộ và cơ chế dự phòng đa tầng an toàn tuyệt đối.
 
-• Custom ONNX Model Support: Easily integrate your own enhancement neural networks (Super-Resolution, Denoise, Enhance) by dropping an .onnx file into models/ and building with --features ai. Automatically falls back to the classic Rust pipeline if no model is loaded.
-Hỗ trợ model ONNX riêng: Dễ dàng tích hợp mạng nơ-ron tăng cường ảnh bằng cách đặt file .onnx vào thư mục models/ và biên dịch với cờ --features ai. Tự động quay về pipeline Rust cổ điển nếu chưa nạp model.
+🖋️ Artistic Watermarks, Geolocation & Custom Logos / Watermark nghệ thuật, Địa danh & Logo cá nhân
 
-• Face Detection & 4-Level Beauty (nativeApplyBeauty): Powered by offline/bundled ML Kit Face Detection for real-time face tracking. Rust's edge-preserving smoothing and midtone gamma lift enhance portraits naturally without blurring the background.
-Nhận diện khuôn mặt & Beauty 4 mức: Tích hợp sẵn ML Kit Face Detection (offline) giúp khoanh vùng khuôn mặt theo thời gian thực. Thuật toán của Rust giúp làm mịn da, bảo vệ chi tiết cạnh và nâng sáng midtones tự nhiên mà không làm bệt khung cảnh xung quanh.
+• Personalize every shot with up to 6 structured watermark lines: Artistic signature text (Cursive, Bold, Italic in multiple colors), custom user notes, credits, GPS coordinates, automatic reverse-geocoded street/district locality, and localized timestamps.
+• Cá nhân hóa từng bức ảnh với tối đa 6 dòng watermark khoa học: Chữ ký nghệ thuật (Chữ viết tay, In đậm, In nghiêng với nhiều màu sắc), ghi chú tùy chỉnh, thông tin tác giả, tọa độ GPS, tự động dịch tên địa danh hành chính và ngày giờ theo ngôn ngữ máy.
 
-🎨 Pro Watermarking for Photos & Videos / Watermark Chuyên Nghiệp Cho Ảnh & Video
+• Overlay your own custom PNG logo on photos with adjustable sizing (8%–32%) and smart corner-avoidance so text and graphics never overlap.
+• Chèn logo PNG cá nhân lên ảnh tĩnh với thanh chỉnh kích thước (8%–32%) và thuật toán tự động né góc chữ, đảm bảo bố cục luôn hài hòa.
 
-Unlike temporary preview overlays, Tuicam renders watermarks directly into image and video pixels using Canvas with rich customization:
-Khác với các lớp phủ tạm thời, Tuicam vẽ watermark trực tiếp vào pixel bằng Canvas với khả năng tùy biến toàn diện:
+📷 Pro Camera Controls & Built-in Gallery / Điều khiển chuyên nghiệp & Thư viện tích hợp
+• Pinch-to-zoom, smooth zoom slider, tap-to-focus with AF/AE lock, flash modes, shutter sound toggle, and staged lens-switching resilience for legacy/limited front cameras.
+• Phóng to thu nhỏ đa điểm, thanh trượt zoom mượt mà, chạm lấy nét kèm khóa sáng/nét AF/AE, tùy chỉnh đèn flash, bật/tắt tiếng màn trập và cơ chế chuyển đổi camera trước/sau đa bậc tương thích mọi dòng máy.
 
-• Smart & Custom Metadata: Supports custom text (up to 60 chars), localized timestamps (English / Vietnamese / ISO), 6-decimal GPS coordinates, and automatic reverse geocoding for administrative addresses via Android Geocoder.
-Thông tin tự động & cá nhân hóa: Hỗ trợ dòng chữ tùy chỉnh (tối đa 60 ký tự), ngày giờ đa ngôn ngữ (Tiếng Anh / Tiếng Việt / ISO), tọa độ GPS chính xác 6 chữ số thập phân và tự động dịch ngược địa danh hành chính qua Geocoder.
+• Built-in swipeable media gallery with auto-refresh observers, system gallery integration, bilingual English / Vietnamese UI, and one-click JSON backup & restore (including Base64 logo embedding).
+• Tích hợp trình xem ảnh/video vuốt ngang tự động cập nhật, ưu tiên mở bằng thư viện hệ thống, giao diện song ngữ Anh / Việt và tính năng sao lưu / khôi phục cấu hình JSON một chạm (nhúng sẵn cả logo Base64).
 
-• Custom PNG Logo Overlay: Adjust logo size (8% – 32%), pick any of the 4 corners, and let Tuicam automatically shift the logo to avoid overlapping with watermark text.
-Chèn Logo PNG cá nhân: Tùy chỉnh kích thước (8% – 32%), chọn 4 góc hiển thị và tự động né góc nếu trùng vị trí với khối chữ watermark.
+🎨 Credits & Community / Tác giả & Cộng đồng
 
-• 3-Tier Fallback Video Watermarking: Stamps videos post-recording using hardware-accelerated EGL/GL Surface, falls back to CPU Bitmap processing if needed, and always preserves the original MP4 file if encoding fails.
-Watermark cho Video (3 tầng dự phòng): Đóng dấu trực tiếp lên video sau khi quay thông qua tăng tốc phần cứng EGL/GL Surface, tự động chuyển sang CPU Bitmap nếu thiết bị không tương thích và luôn bảo toàn file MP4 gốc nếu gặp sự cố.
+• Design & Concept / Thiết kế & Ý tưởng: dinoking
+• Community / Cộng đồng: facebook.com
+⭐ If you find Tuicam useful, give this repository a star to support open-source mobile photography! / Nếu bạn thấy Tuicam hữu ích, hãy tặng dự án một ngôi sao (Star) để ủng hộ nhiếp ảnh di động mã nguồn mở nhé!
 
-🎥 Complete Capture Experience / Trải Nghiệm Chụp & Quay Toàn Diện
-
-• Multi-Resolution Video Recording: Quick chips to switch between SD 480p, HD 720p, FHD 1080p, and UHD 2160p (dynamically filtered by device hardware support).
-Quay Video đa độ phân giải: Tùy chọn nhanh các mức chất lượng SD 480p, HD 720p, FHD 1080p và UHD 2160p (tự động nhận diện phần cứng hỗ trợ của máy).
-• Intuitive Lens Controls: Smooth pinch-to-zoom + slider, tap-to-focus, long-press AF/AE lock, Flash toggle (OFF / AUTO / ON), and shutter sound toggle.
-Kiểm soát ống kính trực quan: Pinch-to-zoom mượt mà kết hợp thanh trượt, chạm lấy nét, nhấn giữ khóa nét/phơi sáng (AF/AE Lock), xoay vòng chế độ Flash và bật/tắt âm thanh màn trập.
-
-• Built-in Smart Gallery & Bilingual UI: Auto-refreshing media grid via ContentObserver, OOM-safe horizontal swipe pager, system viewer integration, and instant switching between English and Vietnamese.
-Thư viện thông minh & Đa ngôn ngữ: Tự động cập nhật ảnh/video mới nhất theo thời gian thực, trình xem vuốt ngang chống tràn bộ nhớ và chuyển đổi tức thì giữa Tiếng Anh và Tiếng Việt.
-
-download
-
-https://github.com/dinoking-iot/Tuicam/releases/tag/Tuicam1.5.2
-
-If you find this project useful, please give it a Star ⭐ to support future updates!
-Nếu thấy dự án hữu ích, đừng quên nhấn Star ⭐ để ủng hộ tác giả tiếp tục phát triển thêm nhiều tính năng mới!
