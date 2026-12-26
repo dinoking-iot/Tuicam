@@ -1,7 +1,5 @@
 # 📸 Tuicam — Next-Gen Rust & AI Android Camera / Tuicam — Ứng dụng Camera Android thế hệ mới kết hợp lõi Rust & AI
 
----
-
 Tuicam is an open-source Android camera application built for uncompromising photo and video quality. Combining a blazing-fast Rust native core, a modern Kotlin & Jetpack Compose UI, and customizable ONNX AI enhancement, Tuicam delivers pro-grade computational photography right in your pocket.
 Tuicam là ứng dụng camera Android mã nguồn mở được thiết kế chuyên biệt cho chất lượng hình ảnh và video vượt trội. Kết hợp lõi xử lý native viết bằng Rust siêu tốc, giao diện Kotlin & Jetpack Compose hiện đại cùng công nghệ AI (ONNX) tùy biến, Tuicam mang sức mạnh nhiếp ảnh điện toán chuyên nghiệp đến ngay trên thiết bị của bạn.
 
